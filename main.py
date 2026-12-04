@@ -38,6 +38,9 @@ def main():
     if not any(ch in ".!?" for ch in text):
         print("error: story has no sentence-ending punctuation", file=sys.stderr)
         return 1
+    if sum(1 for ch in text if ch in ".!?") < 2:
+        print("error: story needs at least 2 sentences", file=sys.stderr)
+        return 1
     path = output_path()
     parent = os.path.dirname(path)
     if parent:
