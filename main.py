@@ -29,6 +29,15 @@ def main():
         print("error: story is %d chars, over the 1000-char cap" % len(text),
               file=sys.stderr)
         return 1
+    if text.strip() != text:
+        print("error: story has leading or trailing whitespace", file=sys.stderr)
+        return 1
+    if any(ord(ch) < 0x20 for ch in text):
+        print("error: story contains a control character", file=sys.stderr)
+        return 1
+    if not any(ch in ".!?" for ch in text):
+        print("error: story has no sentence-ending punctuation", file=sys.stderr)
+        return 1
     path = output_path()
     parent = os.path.dirname(path)
     if parent:
